@@ -54,9 +54,9 @@ export function resolveReference(target, subjects, base) {
 /**
  * Replaces every reference in PROSE, collecting the ones nothing answers to.
  *
- * @implNote code is skipped, and that is not tidiness: `[[consumers]]` is TOML
- * array-of-tables syntax and appears in almost every manifest this org quotes,
- * so a scanner that reads fenced blocks reports a plugin called `consumers` that
+ * @implNote code is skipped, and that is not tidiness: `[[targets]]` is TOML
+ * array-of-tables syntax, which a manifest this org quotes may carry,
+ * so a scanner that reads fenced blocks reports a plugin called `targets` that
  * nobody wrote. Inline code is skipped for the same reason, since prose about a
  * manifest names its tables in backticks.
  */
