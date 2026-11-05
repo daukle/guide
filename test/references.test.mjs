@@ -68,9 +68,9 @@ test("an unresolvable reference is a problem naming both ends, and is left intac
 });
 
 test("TOML array-of-tables inside a fence is not a reference", () => {
-  // [[consumers]] is TOML, and it appears in almost every manifest this org
-  // quotes. A scanner that reads fenced blocks reports a plugin nobody wrote.
-  const page = "prose\n\n```toml\n[[consumers]]\nid = \"node\"\n```\n\nmore prose";
+  // [[targets]] is TOML array-of-tables, as a quoted manifest may carry. A
+  // scanner that reads fenced blocks reports a plugin nobody wrote.
+  const page = "prose\n\n```toml\n[[targets]]\nname = \"app\"\n```\n\nmore prose";
   const { text, problems } = expandReferences(page, "x", SUBJECTS, BASE);
   assert.deepEqual(problems, []);
   assert.equal(text, page);
@@ -78,18 +78,18 @@ test("TOML array-of-tables inside a fence is not a reference", () => {
 
 test("a table name in inline code is not a reference either", () => {
   const { text, problems } = expandReferences(
-    "the `[[consumers]]` table says where it goes", "x", SUBJECTS, BASE);
+    "the `[[targets]]` table says where it goes", "x", SUBJECTS, BASE);
   assert.deepEqual(problems, []);
-  assert.equal(text, "the `[[consumers]]` table says where it goes");
+  assert.equal(text, "the `[[targets]]` table says where it goes");
 });
 
 test("a real reference beside a fence is still expanded", () => {
   const { text, problems } = expandReferences(
-    "see [[gradle]]\n\n```toml\n[[consumers]]\n```\n\nand [[gradle]] again",
+    "see [[gradle]]\n\n```toml\n[[targets]]\n```\n\nand [[gradle]] again",
     "x", SUBJECTS, BASE);
   assert.deepEqual(problems, []);
   assert.equal(text,
-    "see [gradle](/guide/plugins/gradle/)\n\n```toml\n[[consumers]]\n```\n\n" +
+    "see [gradle](/guide/plugins/gradle/)\n\n```toml\n[[targets]]\n```\n\n" +
     "and [gradle](/guide/plugins/gradle/) again");
 });
 
